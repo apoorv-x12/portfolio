@@ -10,57 +10,79 @@ type HistoryEntry = {
 };
 
 const skills = {
-  backend: [
+  "ai / llm": [
+    "RAG pipelines",
+    "Document ingestion",
+    "Embeddings & chunking",
+    "pgvector",
+    "Vector & hybrid search",
+    "LangGraph",
+    "Agents & tool calling",
+    "Evaluation",
+    "Observability",
+  ],
+  "backend & data": [
     "Python",
     "FastAPI",
     "Django",
     "REST & GraphQL APIs",
-    "Asynchronous systems",
-    "Idempotency",
-    "Retries",
-  ],
-  databases: [
+    "Asynchronous processing",
     "PostgreSQL (schema design, joins, indexing, transactions)",
     "DynamoDB",
   ],
   "distributed systems": [
     "Workflow orchestration",
     "State machines",
+    "Idempotency",
+    "Retries",
+    "Concurrency",
     "Failure recovery",
-    "Idempotent processing",
   ],
   "cloud & devops": [
-    "AWS (ECS Fargate, Lambda, API Gateway, S3, SQS)",
+    "AWS (ECS Fargate, Lambda, API Gateway, S3, SQS, SNS)",
     "Docker",
     "CloudFormation",
+    "GitHub Actions",
     "CI/CD",
-  ],
-  "ai / llm": [
-    "RAG pipelines",
-    "Embeddings",
-    "Vector search",
-    "LangGraph",
-    "Agent workflows",
+    "CloudWatch",
   ],
   frontend: [
     "React",
     "Next.js",
     "Vue",
     "TypeScript",
-    "State management (Redux Toolkit / Zustand)",
+    "Redux Toolkit",
+    "Zustand",
     "TanStack Query",
   ],
 };
 
-const lillyExperience = [
-  "Owned end-to-end distributed backend services using FastAPI, from API design and data modeling to deployment and monitoring, supporting internal products used by multiple teams.",
-  "Designed concurrency-safe event-driven workflows, explicitly reasoning about request isolation, retries, and failure handling in multi-step async systems.",
-  "Optimized PostgreSQL queries (joins, batching, indexing) for large datasets (millions of rows), reducing backend latency by ~30-40%.",
-  "Diagnosed and resolved production issues involving timeouts, partial failures, and inconsistent data using logs, metrics, and careful system reasoning.",
-  "Deployed and operated cloud-native services using Docker and AWS (ECS Fargate, Lambda [Python, Node.js], API Gateway, S3, SQS) with CI/CD via GitHub Actions and monitoring through CloudWatch.",
-  "Integrated LLM-backed workflows (RAG, embeddings, vector search, LangGraph) into backend systems with emphasis on predictable APIs, evaluation, and reliability, not prompt-only experimentation.",
-  "Built complex React/Vue interfaces (dashboards, multi-step forms, graph- and flow-based UIs), managing client-side and server-side state for REST, async, and AI-driven workflows, and reducing end-to-end load times by ~25-30% while keeping backend contracts and data integrity central.",
-  "Made deliberate design tradeoffs between sync and async processing to balance latency, throughput, and reliability under burst traffic.",
+const experience = [
+  {
+    company: "AstraZeneca",
+    title: "AI Engineer / FDE (Contract, via Huxley)",
+    period: "Oct 2026 – Present",
+    location: "Remote",
+    bullets: [
+      "Own end-to-end engineering of an AI-agent-enabled enterprise planning system, translating business requirements into system design and implementation across data ingestion, CMT refresh and variance analysis, AI-agent alerts and recommendations, and controlled planning-system updates.",
+      "Drive delivery from requirements through production, integrating AI-agent logic, data validation, human-in-the-loop approvals, auditability, and governed execution while collaborating with stakeholders on operational fit and reliability.",
+    ],
+  },
+  {
+    company: "Eli Lilly",
+    title: "Software Engineer",
+    period: "Jul 2023 – Jan 2026",
+    location: "Bengaluru, Hybrid",
+    bullets: [
+      "Engineered production LLM and agentic workflows using RAG, embeddings, vector search, and LangGraph, with tool-driven workflows, guardrails, enterprise authorization, evaluation, and reliability/observability considerations.",
+      "Built an AWS-based contractual clause risk-analysis pipeline using document ingestion, chunking, embeddings, vector retrieval, and LLM-based assessment.",
+      "Owned FastAPI backend services end to end, from API design and data modeling to deployment and monitoring, supporting enterprise products.",
+      "Designed concurrency-safe event-driven workflows with SNS/SQS, reasoning about request isolation, stateless workers, retries, backpressure, and failure handling.",
+      "Scaled PostgreSQL batch processing for large datasets using cursor-based pagination and bounded batches to publish events for asynchronous downstream processing.",
+      "Diagnosed production timeouts, partial failures, and inconsistent data using logs and metrics; deployed Dockerized services on AWS ECS Fargate, Lambda (Python/Node.js), API Gateway, S3, and SQS with GitHub Actions CI/CD and CloudWatch.",
+      "Built React/Vue dashboards, multi-step forms, and graph/flow-based interfaces for REST, asynchronous, and AI-driven workflows, reducing end-to-end load times by approximately 25–30%.",
+    ],
+  },
 ];
 
 const featuredSystems = [
@@ -178,17 +200,19 @@ export default function Home() {
         <section className="space-y-4 rounded-xl border border-cyan-300/20 bg-cyan-500/5 p-4 text-cyan-50">
           <div>
             <p className="text-xs uppercase tracking-[0.16em] text-cyan-200/80">Professional Snapshot</p>
-            <h2 className="text-xl text-cyan-100 sm:text-2xl">Apoorv Shrivastava — Software Engineer</h2>
+            <h2 className="text-xl text-cyan-100 sm:text-2xl">Apoorv Shrivastava — AI Engineer</h2>
             <p className="mt-1 text-sm text-slate-200">
-              Backend-focused engineer building production-grade distributed systems with Python, PostgreSQL, and AWS.
-              Experienced in reliable APIs, concurrency-safe workflows, and LLM-powered pipelines.
+              AI Engineer with strong backend and full-stack depth, building production AI-enabled and distributed systems
+              with Python, FastAPI, PostgreSQL, and AWS. Hands-on across RAG, Document AI, agentic workflows, retrieval,
+              evaluation, and observability.
             </p>
           </div>
 
           <div className="grid gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-100 sm:grid-cols-2">
-            <p><span className="text-cyan-200">Experience:</span> Software Engineer @ Eli Lilly (2023–2026)</p>
+            <p><span className="text-cyan-200">Current:</span> AI Engineer / FDE @ AstraZeneca (Contract, Oct 2026–)</p>
+            <p><span className="text-cyan-200">Previously:</span> Software Engineer @ Eli Lilly (2023–2026)</p>
             <p><span className="text-cyan-200">Education:</span> B.Tech CSE — VIT (2019-2023, CGPA: 9.18)</p>
-            <p><span className="text-cyan-200">Open to:</span> Backend / Full Stack · Startups · AI products · Remote &amp; Contract</p>
+            <p><span className="text-cyan-200">Open to:</span> AI Engineer · FDE · Backend / Full Stack · Remote &amp; Contract</p>
             <p><span className="text-cyan-200">Location:</span> India</p>
           </div>
 
@@ -241,16 +265,18 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs uppercase tracking-[0.16em] text-cyan-200/80">Experience @ Eli Lilly</p>
+            <p className="mb-2 text-xs uppercase tracking-[0.16em] text-cyan-200/80">Experience</p>
             <div className="space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-100">
-              <p className="text-slate-200">
-                Owned end-to-end distributed backend services using FastAPI, PostgreSQL, and AWS for internal products used by multiple teams, covering API design, data modeling, deployment, monitoring, and production reliability.
-              </p>
+              <p className="text-cyan-100">AI Engineer / FDE @ AstraZeneca <span className="text-slate-400">· Oct 2026 – Present</span></p>
               <p className="text-slate-300">
-                Core signals: concurrency-safe event-driven workflows, request isolation, idempotency, retries, failure handling, PostgreSQL optimization at million-row scale, cloud-native operation on ECS Fargate/Lambda/API Gateway/S3/SQS, and deliberate sync-vs-async design tradeoffs under burst traffic.
+                Owning end-to-end engineering of an AI-agent-enabled enterprise planning system: data ingestion, variance analysis,
+                AI-agent alerts and recommendations, human-in-the-loop approvals, auditability, and governed planning-system updates.
               </p>
+              <p className="pt-1 text-cyan-100">Software Engineer @ Eli Lilly <span className="text-slate-400">· Jul 2023 – Jan 2026</span></p>
               <p className="text-slate-300">
-                Also integrated reliable LLM-backed workflows using RAG, embeddings, vector search, and LangGraph, while building React/Vue interfaces around backend contracts and async systems.
+                Production LLM and agentic workflows (RAG, embeddings, vector search, LangGraph) with guardrails and evaluation, an AWS
+                contractual clause risk-analysis pipeline, end-to-end FastAPI services, concurrency-safe SNS/SQS event-driven workflows,
+                large-scale PostgreSQL batch processing, and React/Vue interfaces for async and AI-driven workflows.
               </p>
               <p className="text-sm text-cyan-200">Use the experience command for the full work summary.</p>
             </div>
@@ -276,7 +302,7 @@ export default function Home() {
             <p>📧 <a href="mailto:apoorvs756@gmail.com" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">apoorvs756@gmail.com</a></p>
             <p>📄 <a href="https://drive.google.com/file/d/1WayhpEQit8GLjyjcf2MU362Gq0unbDzR/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">Resume</a></p>
             <p>🐙 <a href="https://github.com/apoorv-x12" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">github.com/apoorv-x12</a></p>
-            <p>💼 <a href="https://www.linkedin.com/in/apoorvshrivastava" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">linkedin.com/in/apoorvshrivastava</a></p>
+            <p>💼 <a href="https://www.linkedin.com/in/apoorv-shrivastava-25599596/" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">linkedin.com/in/apoorv-shrivastava-25599596</a></p>
           </div>
 
         </section>
@@ -306,17 +332,18 @@ export default function Home() {
         <div className="space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-500/5 p-4 text-cyan-50">
           <p className="text-lg text-cyan-200 sm:text-xl">Hi, I&apos;m Apoorv Shrivastava 👋</p>
           <p className="text-sm text-slate-200">
-            Software Engineer focused on <span className="text-cyan-200">backend and full-stack systems</span>, with growing experience in
-            LLM-powered applications and cloud-native architectures.
+            AI Engineer with strong <span className="text-cyan-200">backend and full-stack</span> depth, building production
+            LLM, agentic, and distributed systems on cloud-native architectures.
           </p>
           <div className="text-sm text-slate-300 space-y-1">
             <p>📍 India</p>
+            <p>🏢 Now: AI Engineer / FDE @ <span className="text-cyan-200">AstraZeneca</span> (Contract, Oct 2026 – Present)</p>
             <p>🏢 Previously: Software Engineer @ <span className="text-cyan-200">Eli Lilly</span> (Jul 2023 – Jan 2026)</p>
             <p>🎓 B.Tech CSE — <span className="text-cyan-200">VIT</span> · CGPA 9.18</p>
           </div>
           <p className="text-sm text-slate-300">
-            I&apos;m open to Backend / Full Stack roles, early-stage startups, and teams building developer tools,
-            SaaS platforms, or AI-powered products.
+            I&apos;m open to AI Engineer, Forward Deployed Engineer, and Backend / Full Stack roles, especially teams
+            building AI-powered products, developer tools, or SaaS platforms.
           </p>
         </div>
       );
@@ -324,17 +351,24 @@ export default function Home() {
 
     if (command === "experience") {
       return (
-        <div className="space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-500/5 p-4 text-cyan-50">
-          <p className="text-xs uppercase tracking-[0.16em] text-cyan-300/80">Experience @ Eli Lilly</p>
-          <p className="text-sm text-slate-300">Software Engineer (2023-2026)</p>
-          <div className="space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-100">
-            {lillyExperience.map((item) => (
-              <p key={item} className="text-sm text-slate-200">
-                <span className="mr-2 text-cyan-300">•</span>
-                {item}
-              </p>
-            ))}
-          </div>
+        <div className="space-y-4">
+          {experience.map((role) => (
+            <div key={role.company} className="space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-500/5 p-4 text-cyan-50">
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-cyan-300/80">{role.company}</p>
+                <p className="text-sm text-cyan-100">{role.title}</p>
+                <p className="text-xs text-slate-400">{role.period} · {role.location}</p>
+              </div>
+              <div className="space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-100">
+                {role.bullets.map((item) => (
+                  <p key={item} className="text-sm text-slate-200">
+                    <span className="mr-2 text-cyan-300">•</span>
+                    {item}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       );
     }
@@ -411,7 +445,7 @@ export default function Home() {
         <p>📧 <a href="mailto:apoorvs756@gmail.com" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">apoorvs756@gmail.com</a></p>
         <p>📄 <a href="https://drive.google.com/file/d/1WayhpEQit8GLjyjcf2MU362Gq0unbDzR/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">Resume</a></p>
         <p>🐙 <a href="https://github.com/apoorv-x12" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">github.com/apoorv-x12</a></p>
-        <p>💼 <a href="https://www.linkedin.com/in/apoorvshrivastava" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">linkedin.com/in/apoorvshrivastava</a></p>
+        <p>💼 <a href="https://www.linkedin.com/in/apoorv-shrivastava-25599596/" target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80">linkedin.com/in/apoorv-shrivastava-25599596</a></p>
       </footer>
     );
   };

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Apoorv Shrivastava | Software Engineer",
-  description: "Terminal-style portfolio of Apoorv Shrivastava — Backend & Full-Stack Engineer, Eli Lilly alumni, VIT CSE.",
+  title: "Apoorv Shrivastava | AI Engineer",
+  description: "Terminal-style portfolio of Apoorv Shrivastava — AI Engineer / FDE with backend & full-stack depth. AstraZeneca, ex-Eli Lilly, VIT CSE.",
 };
 
 export const viewport = "width=device-width, initial-scale=1";
